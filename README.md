@@ -1,33 +1,71 @@
-# DEVISKIT
+DevisKit
 
-Générateur de devis en euros, en français, dans un seul `index.html`. HTML, CSS et JavaScript natifs. Aucun paquet, serveur applicatif, compte ou service externe.
+Professional Quote Generator
 
-## Lancer et déployer
+DevisKit is a lightweight web application designed to help freelancers, independent professionals and small businesses create professional quotes quickly and easily.
 
-- Localement : dans ce dossier, lancer `python3 -m http.server 8000`, puis ouvrir `http://localhost:8000/`. Utiliser un navigateur moderne. Préférer HTTP à `file://` pour un stockage prévisible.
-- GitHub Pages : publier les deux fichiers à la racine du dépôt. Dans Settings → Pages, choisir la branche de publication et `/ (root)`.
-- Cloudflare Pages : téléverser le dossier statique via Direct Upload, sans compilation. Utiliser une origine dédiée et HTTPS en production.
+The goal is to simplify quote creation with a clean interface, automatic calculations and printable documents.
 
-## Utilisation
+Features
 
-1. Le premier lancement crée 24 exemples. Les supprimer via le menu latéral ou les paramètres. Un exemple modifié reste un exemple ; le dupliquer pour conserver sa copie.
-2. Renseigner **Mon entreprise** et **Personnalisation**. Les valeurs par défaut sont copiées dans les nouveaux devis. Le logo PNG/JPEG est limité à 500 Ko ; les logos identiques sont mutualisés.
-3. Créer un devis. Les saisies sont enregistrées automatiquement, sauf erreur signalée. Un devis incomplet reste un brouillon. Fermer ne rétablit pas l’état initial. Les coordonnées clients proviennent des devis, regroupées par nom.
-4. Dans **Mes devis**, rechercher, filtrer ou ouvrir le menu `…` pour modifier, dupliquer, consulter le journal ou supprimer. Le journal conserve au maximum 100 événements par devis, pas des versions restaurables.
-5. Ouvrir l’aperçu puis **Imprimer / PDF**. Choisir A4, échelle 100 %, désactiver les en-têtes/pieds de page du navigateur et activer les arrière-plans si nécessaire. Vérifier les sauts de page avant envoi. La disponibilité de l’enregistrement PDF dépend du navigateur et du système.
+* Quote Creation – Create professional quotes with client and business information.
+* Automatic Calculations – Calculate subtotals, VAT, discounts and final totals.
+* Custom Services – Add, edit and remove services, quantities and unit prices.
+* Quote Management – Create, edit, duplicate and delete quotes.
+* PDF Export – Generate printable A4 quote documents using the browser’s print functionality.
+* Local Storage – Save data directly in your browser.
+* Responsive Design – Optimized for desktop, tablet and mobile devices.
+* Dark Mode – Modern interface with a dark theme.
 
-## Calculs et vérifications
+Technology Stack
 
-Quantités et taux à deux décimales maximum. Par ligne : montant HT arrondi au centime, remise globale appliquée et arrondie, puis TVA sur le net HT arrondie au centime. Les demi-centimes sont arrondis vers le haut. Les totaux additionnent ces montants ; une méthode d’arrondi par taux peut différer. Maximum 100 lignes, quantité 10 000 et prix unitaire 1 000 000 €.
+* HTML5
+* CSS3
+* JavaScript
+* Browser LocalStorage
+* Native browser printing
 
-- Ouvrir `/?tests` (ou ajouter `?tests` à l’URL publiée) pour lancer le parcours automatisé dans une mémoire isolée, sans toucher au stockage utilisateur. Lire le rapport affiché. Il ne simule pas une impression système ni une vraie fermeture du navigateur.
-- Cas témoin : 2 × 100 € HT à 20 % + 1 × 50 € HT à 5,5 %, remise 10 % → HT brut 250 €, remise 25 €, HT net 225 €, TVA 38,48 €, TTC 263,48 €.
-- Recette manuelle avant publication : créer un brouillon, actualiser, modifier et dupliquer ; vérifier numéros, statuts, historique et suppressions. Exporter puis restaurer une sauvegarde dans un profil vierge. Tester la navigation à 360, 768 et 1440 px, les deux thèmes et l’impression des trois modèles avec logo et plusieurs pages.
+Installation
 
-## Données et limites
+No installation or build process is required.
 
-`localStorage` (`deviskit.v1`) dépend du navigateur, du profil et de l’origine. Quota variable, données non chiffrées, effaçables par l’utilisateur ou le navigateur. Éviter les postes partagés et les modifications simultanées. Dans **Paramètres**, télécharger régulièrement une sauvegarde JSON et la protéger : elle contient les coordonnées et documents. La restauration remplace toutes les données. Ne pas publier les sauvegardes dans le dépôt.
+1. Clone or download this repository.
+2. Open index.html in your browser.
+3. Start creating quotes.
 
-Ce qui fonctionne localement : tableau de bord (tous statuts inclus), gestion des devis, clients dérivés des devis, modèles, sauvegarde/restauration JSON et impression native. Pour un service multiutilisateur, prévoir un backend ou service dédié pour comptes, permissions, synchronisation, numérotation centralisée, sauvegardes distantes, envois automatisés et journal d’audit fiable.
+Deployment
 
-Aucune garantie de conformité juridique ou fiscale. Faire valider notamment l’identification de l’entreprise, les mentions sectorielles, assurances, règles de TVA et d’exonération, validité, délais, paiement et modalités d’acceptation avant usage professionnel
+DevisKit can be hosted for free using GitHub Pages.
+
+1. Open repository Settings.
+2. Navigate to Pages.
+3. Select Deploy from a branch.
+4. Choose the main branch.
+5. Select the root directory /.
+6. Save your settings.
+
+Your application will then be available through your GitHub Pages URL.
+
+Privacy
+
+DevisKit is designed to operate locally in the browser.
+
+Quote information is stored using browser LocalStorage. No account or external database is required for the basic application.
+
+Important: Local browser storage is not a cloud backup. Clearing browser data or changing devices may result in data loss.
+
+Project Status
+
+DevisKit is under active development.
+
+Features and improvements may be added over time.
+
+License
+
+Currently, no open-source license has been assigned.
+
+All rights are reserved by the project owner unless otherwise stated.
+
+⸻
+
+DevisKit — Simple, professional and accessible quote management.
