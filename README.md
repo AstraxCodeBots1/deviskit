@@ -1,2 +1,0 @@
-# deviskit
-Professional quote generator.
